@@ -1,0 +1,116 @@
+import dotenv from "dotenv";
+import mongoose from "mongoose";
+import Project from "../models/Project.js";
+
+dotenv.config();
+
+const projects = [
+  // 👇 Paste the 6 project objects from your old projects.json here.
+  // IMPORTANT: Don't paste:
+  // {
+  //   "projects": [ ... ]
+  // }
+  //
+  // Only paste the array items:
+  //
+  // {
+  //   title: "...",
+  //   description: "...",
+  //   image: "...",
+  //   tags: [...],
+  //   github: "...",
+  //   demo: "..."
+  // }
+
+  {
+    title: "BookPilot — Library-to-Home Delivery System",
+    description:
+      "A modern library delivery management system enabling users to request book pickup and delivery from nearby libraries. Features include smart search, order tracking, wishlist system, payment integration, and role-based dashboards for users, librarians, and admins.",
+    image: "https://i.ibb.co.com/HDy20F8S/Screenshot-2025-12-20-235558.png",
+    tags: [
+      "React",
+      "Tailwind CSS",
+      "Firebase",
+      "Express",
+      "MongoDB",
+      "Stripe",
+      "JWT",
+    ],
+    github: "https://github.com/Fahim20223/bookpilot-client",
+    demo: "https://book-pilot-2c633.web.app/",
+  },
+  {
+    title: "Matt's Gardens — Gardening Service Website",
+    description:
+      "A modern responsive gardening services website built with Next.js. Includes reusable UI components, mobile-first design, and interactive sections such as services, gallery, and blog with strong focus on performance and accessibility.",
+    image: "https://i.ibb.co.com/PZ58ZNP0/Screenshot-2026-06-18-093427.png",
+    tags: ["Next.js", "JavaScript", "Tailwind CSS", "DaisyUI", "motion"],
+    github: "https://github.com/Fahim20223/matt-s-gardens",
+    demo: "https://matt-s-gardens.vercel.app/",
+  },
+  {
+    title: "Artify — Creative Artwork Showcase",
+    description:
+      "A modern art-sharing platform where artists can upload, display, and manage artworks with categories, likes, favorites, and private galleries. Includes Firebase authentication, responsive UI, dark/light mode, and smooth animations.",
+    image: "https://i.ibb.co.com/W4Bfywbz/Screenshot-2025-12-05-151000.png",
+    tags: ["React", "Tailwind CSS", "Firebase Auth", "Express", "MongoDB"],
+    github: "https://github.com/Fahim20223/artify-client",
+    demo: "https://artify-client-d88f7.web.app/",
+  },
+
+  {
+    title: "CareHub — Caregiving Service Booking Platform",
+    description:
+      "CareHub is a modern web application that helps users book reliable caregiving services for babies, elderly, and sick individuals. It features secure authentication, dynamic service booking with cost calculation, booking management, private routes, dark/light mode, and smooth UI animations.",
+    image: "https://i.ibb.co.com/qMC1Ns6w/Screenshot-2026-01-17-082200.png",
+    tags: [
+      "Next.js",
+      "NextAuth",
+      "Tailwind CSS",
+      "Framer Motion",
+      "JavaScript",
+    ],
+
+    github: "https://github.com/Fahim20223/CareHub",
+    demo: "https://carehub-coral.vercel.app/",
+  },
+
+  {
+    title: "GreenNest — Indoor Plant Care & Shopping",
+    description:
+      "GreenNest is a modern single-page web application for plant lovers, offering plant shopping, care guides, customer reviews, and expert consultation booking. Built with Firebase authentication and smooth React Router navigation.",
+    image: "https://i.ibb.co.com/PvS4FNF8/Screenshot-2025-12-05-150641.png",
+    tags: ["React", "Tailwind CSS", "Firebase", "React Router", "JavaScript"],
+    github: "https://github.com/Fahim20223/assignment-9",
+    demo: "https://assignment-9-4089f.web.app/",
+  },
+  {
+    title: "Hero IO — App Store Showcase",
+    description:
+      "A responsive and interactive app store web application where users can browse, search, sort, and install apps. Includes detailed app pages, review charts, installation management, and smooth UI animations.",
+    image: "https://i.ibb.co.com/FbyTrhHP/Screenshot-2025-12-05-150120.png",
+    tags: ["React", "Tailwind CSS", "JavaScript", "React Router", "Recharts"],
+    github: "https://github.com/Fahim20223/assignment-8",
+    demo: "https://most-popular-apps.netlify.app/",
+  },
+];
+
+const seedProjects = async () => {
+  try {
+    await mongoose.connect(process.env.MONGODB_URI);
+
+    // Optional: clear existing projects before inserting
+    await Project.deleteMany();
+
+    await Project.insertMany(projects);
+
+    console.log("Projects seeded successfully!");
+
+    process.exit();
+  } catch (error) {
+    console.error(error);
+    process.exit(1);
+  }
+};
+
+seedProjects();
